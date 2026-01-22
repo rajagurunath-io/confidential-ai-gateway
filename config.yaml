@@ -1,0 +1,38 @@
+model_list:
+  - model_name: openai/gpt-oss-120b
+    litellm_params:
+      model: openai/openai/gpt-oss-120b  # Note the double "openai/"
+      api_base: https://32c8b254d801-2b6dca46-0145-4081-aa73-f58fb71df79d-caas.user-hosted-content.io.solutions/v1
+      api_key: os.environ/GPU_API_KEY
+      input_cost_per_token: 0.000001
+      output_cost_per_token: 0.000002
+
+general_settings:
+  # Disable LiteLLM's built-in database (using custom SQLAlchemy callbacks instead)
+  # database_url: os.environ/DATABASE_URL
+
+  # Database connection pool settings
+  # database_connection_pool_limit: 10
+  # database_connection_timeout: 60
+
+  # Disable default spend logs if you want custom logging only
+  # disable_spend_logs: true
+
+  # Store usage data in database (disabled - using custom callbacks)
+  # store_model_in_db: true
+  
+  # Forward client headers to LLM API (for attestation)
+  forward_client_headers_to_llm_api: true
+  
+  # Disable LiteLLM's built-in JWT (enterprise feature)
+  # enable_jwt_auth: true
+
+  # Use custom JWT auth function (OSS compatible)
+  custom_auth: custom_auth.user_api_key_auth
+
+# Custom callbacks for usage tracking
+litellm_settings:
+  callbacks: 
+    - custom_callbacks.usage_tracker  # Your custom usage tracker
+  # Don't log message content for privacy
+  turn_off_message_logging: true

@@ -1,0 +1,15 @@
+.env
+.idea
+.env
+.venv
+/.idea/
+.coverage
+__pycache__/
+.pytest_cache/
+./junit
+./htmlcov
+pytest-coverage.txt
+pytest.xml
+/venv
+**/venv/
+**/.env*
